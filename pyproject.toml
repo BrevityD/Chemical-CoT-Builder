@@ -1,0 +1,9 @@
+[project]
+name = "chemical-cot-builder"
+version = "0.1.0"
+description = "Reasoning Post-train recipe for Chemical Tremendous Model."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "unsloth>=2025.11.2",
+]
