@@ -1,9 +1,11 @@
 [project]
 name = "chemical-cot-builder"
 version = "0.1.0"
-description = "Reasoning Post-train recipe for Chemical Tremendous Model."
+description = "Reasoning Post-train recipe for Chemical Neural Model."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "unsloth>=2025.11.2",
+    "unsloth>=2025.11.3",
+    "unsloth-zoo>=2025.11.4",
+    "vllm>=0.11.0",
 ]
