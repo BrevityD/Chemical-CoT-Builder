@@ -209,3 +209,7 @@ __marimo__/
 # unsloth
 outputs/
 unsloth_compiled_cache/
+
+# data
+data/
+hf_cache/

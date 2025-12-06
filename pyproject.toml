@@ -5,7 +5,67 @@ description = "Reasoning Post-train recipe for Chemical Neural Model."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "loguru>=0.7.3",
+    "math-verify[antlr4-9-3]>=0.8.0",
+    "torch==2.8.0",
+    "vllm>=0.11.0",
+    "word2number>=1.1",
+]
+
+[project.optional-dependencies]
+unsloth = [
     "unsloth>=2025.11.3",
     "unsloth-zoo>=2025.11.4",
-    "vllm>=0.11.0",
 ]
+verl = [
+    "accelerate>=1.11.0",
+    "codetiming>=1.4.0",
+    "datasets>=4.3.0",
+    "dill>=0.4.0",
+    "fastapi[standard]>=0.115.0",
+    "flash-attn>=2.8.1",
+    "flashinfer-python==0.3.1",
+    "grpcio>=1.62.1",
+    "hf-transfer>=0.1.9",
+    "hydra-core>=0.11.3",
+    "liger-kernel>=0.6.4",
+    "mathruler>=0.1.0",
+    "numpy<2.0.0",
+    "nvidia-ml-py>=12.560.30",
+    "omegaconf>=2.3.0",
+    "optree>=0.13.0",
+    "pandas>=2.3.3",
+    "peft>=0.18.0",
+    "pre-commit>=4.5.0",
+    "py-spy>=0.4.1",
+    "pyarrow>=15.0.0",
+    "pybind11>=3.0.1",
+    "pydantic>=2.9",
+    "pylatexenc>=2.10",
+    "pytest>=9.0.1",
+    "qwen-vl-utils>=0.0.14",
+    "ray[default]>=2.51.1",
+    "ruff>=0.14.7",
+    "tensorboard>=2.20.0",
+    "tensordict>=0.8.0,!=0.9.0,<=0.10.0",
+    "torch==2.8.0",
+    "torchdata>=0.11.0",
+    "transformers[hf-xet]>=4.51.0,<=4.57.1",
+    "verl>=0.6.1",
+    "wandb>=0.23.1",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/ccb-synthesizer",
+    "packages/ccb-core",
+]
+
+[tool.uv.sources]
+ccb-core = { workspace = true }
+ccb-synthesizer = { workspace = true }
+flash-attn = { path = ".cache/flash_attn-2.8.1+cu12torch2.8cxx11abiFALSE-cp312-cp312-linux_x86_64.whl" }
+
+[tool.uv.extra-build-dependencies]
+flash-attn = [{ requirement = "torch", match-runtime = true }]
+flashinfer-python = [{ requirement = "torch", match-runtime = true }]
