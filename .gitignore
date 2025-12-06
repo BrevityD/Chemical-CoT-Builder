@@ -209,6 +209,7 @@ __marimo__/
 # unsloth
 outputs/
 unsloth_compiled_cache/
+wandb/
 
 # data
 data/
