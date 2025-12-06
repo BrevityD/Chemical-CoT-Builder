@@ -15,7 +15,7 @@ prompt = """Answer the following multiple choice question. The entire content of
 
 lora_rank = 4  # Larger rank = smarter, but slowermax_prompt_length
 model, tokenizer = FastLanguageModel.from_pretrained(
-    model_name = "/.../Qwen3-8B",
+    model_name = "/public/home/dzj/models/Qwen3-8B",
     max_seq_length = max_seq_length,
     # load_in_4bit = True, # False for LoRA 16bit
     # offload_embedding = True, # Reduces VRAM by 1GB
